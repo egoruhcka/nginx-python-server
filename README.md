@@ -2,10 +2,10 @@
 
 ## Архитектура
 ```
-┌─────────┐     ┌─────────┐     ┌──────────┐
+┌─────────┐      ┌─────────┐      ┌──────────┐
 │ Client  │────▶│  Nginx  │────▶│  App     │
-│ curl    │ 80  │ port 80 │ 8080│ port 8080│
-└─────────┘     └─────────┘     └──────────┘
+│ curl    │ 80   │ port 80 │ 8080 │ port 8080│
+└─────────┘      └─────────┘      └──────────┘
                       │               │
                       └─── Docker network (internal)
                       App не доступен с хоста
@@ -42,7 +42,7 @@ docker compose down
 curl http://localhost
 # Ответ: Hello from effective mobile
 
-# Backend скрыт от хоста (ожидаемо: Connection refused)
+# Backend скрыт от хоста
 curl http://localhost:8080
 # Ответ: Connection refused
 
