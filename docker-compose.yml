@@ -1,0 +1,5 @@
+services:
+  app:
+    build: ./backend
+    expose:
+      - "8080"
