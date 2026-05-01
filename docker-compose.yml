@@ -2,4 +2,27 @@ services:
   app:
     build: ./backend
     expose:
-      - "8080"
+      - "${APP_PORT}"
+    image: ${APP_IMAGE}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${APP_PORT}/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  nginx:
+    image: ${NGINX_IMAGE}
+    ports:
+      - "${NGINX_PORT}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/proxy_params:/etc/nginx/conf.d/proxy_params:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+networks:
+  default:
+    name: ${NETWORK_NAME}
+    driver: bridge
